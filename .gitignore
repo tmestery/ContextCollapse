@@ -13,3 +13,4 @@ build/
 !results/**/*.png
 .env
 .DS_Store
+logs/
