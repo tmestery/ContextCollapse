@@ -20,9 +20,8 @@ MODELS = [
     "qwen3:4b",
     "qwen3:8b",
     "qwen3.5:9b",
-    "gemma3:4b",
-    "gemma4:e4b",
-    "gemma4:31b",  # available fallback if e4b/gemma3 need newer Ollama
+    # gemma3:4b / gemma4:e4b need Ollama newer than 0.20.4
+    "gemma4:31b",
 ]
 
 
