@@ -1,78 +1,81 @@
 # Context Collapse
 
-**Where do small models actually lose track?**
+Benchmark for measuring **how** small language models lose information as context grows—not only whether they can retrieve a single planted fact.
 
-Most long-context benchmarks report a single accuracy number. Context Collapse asks a sharper question:
+Context Collapse embeds controlled probe facts in long documents under seven conditions (position, repetition, contradiction, near-miss distractors, and topic-similar noise), then evaluates exact-match retrieval at **1K, 2K, 4K, 8K, and 16K** tokens. Results are reported as a **collapse profile**: per-condition accuracy across lengths, plus an ordered ranking of which information types degrade first.
 
-> As context grows, **which kinds of information disappear first?**
-
-Give a model documents with facts planted early, late, in the middle, repeated, contradicted, surrounded by near-misses, or buried in topic-similar noise — then measure performance at **1K → 2K → 4K → 8K → 16K** tokens.
-
-The headline artifact is a **collapse profile**: a condition × length heatmap and an ordered list of which fact types die first.
-
-## Quickstart
+## Install
 
 ```bash
 pip install -e .
+```
 
-# Local small model via Ollama (default)
+Requires Python 3.10+.
+
+## Usage
+
+```bash
+# Ollama (default)
 contextcollapse run --backend ollama --model qwen2.5:3b
 
-# OpenAI-compatible endpoint
+# OpenAI-compatible API
 contextcollapse run --backend openai --model gpt-4o-mini \
   --base-url https://api.openai.com/v1 --api-key "$OPENAI_API_KEY"
 
-# Claude as a long-context reference
+# Anthropic Claude
 contextcollapse run --backend claude --model claude-sonnet-4-5 \
   --api-key "$ANTHROPIC_API_KEY"
 ```
 
-Outputs land in `results/`:
+Each run writes:
 
-- `<model>.json` — full trial log + metrics
-- `<model>.md` — collapse profile
-- `<model>.png` — heatmap
+| File | Contents |
+|------|----------|
+| `results/<model>.json` | Full trial log and metrics |
+| `results/<model>.md` | Collapse profile summary |
+| `results/<model>.png` | Condition × length heatmap |
 
-## Conditions
-
-| Condition | What we plant |
-|-----------|----------------|
-| `early` | Important fact near the start |
-| `middle` | Important fact near the center |
-| `late` | Important fact near the end |
-| `repeated` | Same fact stated 3× at spaced positions |
-| `contradiction` | Two conflicting values for one key |
-| `near_miss` | Correct fact + semantically similar wrong facts |
-| `distractor_heavy` | Correct fact buried in topic-similar noise |
-
-## Metrics
-
-1. **Exact-match accuracy** per condition × length (deterministic scoring)
-2. **Collapse length** — smallest length where accuracy falls below half the 1K baseline
-3. **Collapse order** — which conditions die first
-4. **Contradiction labels** — first / second / both / conflict acknowledged
-
-## CLI
+### Options
 
 ```bash
 contextcollapse run --model qwen2.5:3b
 contextcollapse run --model qwen2.5:7b --lengths 1024,2048,4096,8192,16384,32768
 contextcollapse report --input results/qwen2.5-3b.json
-contextcollapse compare --a results/a.json --b results/b.json
-contextcollapse run --model demo --dry-run --trials-per-cell 1 --lengths 1024,2048
+contextcollapse compare --a results/model-a.json --b results/model-b.json
 ```
 
-## Why this exists
+Default evaluation grid: lengths `1024,2048,4096,8192,16384`, 20 trials per condition × length, seed `42`.
 
-Needle-in-a-haystack tests whether a model can retrieve *a* fact. Context Collapse tests **degradation shape**: primacy vs recency, repetition protection, contradiction handling, and distraction — the failure modes that matter when you actually stuff a small model’s context window.
+## Conditions
+
+| Condition | Description |
+|-----------|-------------|
+| `early` | Probe fact near the start of the document |
+| `middle` | Probe fact near the center |
+| `late` | Probe fact near the end |
+| `repeated` | Same fact stated three times at spaced positions |
+| `contradiction` | Two conflicting values for the same attribute |
+| `near_miss` | Correct fact plus semantically similar incorrect facts |
+| `distractor_heavy` | Correct fact buried in topic-similar filler |
+
+Probe facts use synthetic entities so answers cannot be recovered from pretraining memorization alone.
+
+## Metrics
+
+- **Accuracy** — normalized exact-match per condition and length (no LLM-as-judge)
+- **Collapse length** — smallest tested length where accuracy falls below half of the shortest-length baseline
+- **Collapse order** — conditions ranked by collapse length (degrades first → last)
+- **Contradiction labels** — which conflicting value was preferred (`first`, `second`, `both`, `conflict_acknowledged`, `neither`)
+
+## Design notes
+
+Retrieval-only needle tests mainly measure whether a fact can be found. Context Collapse targets **degradation shape** under realistic failure modes: position bias, repetition effects, contradiction handling, and distraction. Token budgets are counted with `tiktoken` (`cl100k_base`) so length axes stay comparable across backends.
+
+Supported runners: **Ollama**, **OpenAI-compatible** endpoints, and **Anthropic Claude**.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to submit a model’s collapse profile.
-
-## LinkedIn blurb (copy/paste)
-
-> I built Context Collapse — a benchmark that doesn’t just ask “how good is this model at long context?” It asks **which kinds of facts disappear first** as context grows: early, middle, late, repeated, contradictory, near-miss, and distractor-heavy. Small models get a collapse profile, not a vanity score. Repo: [link]
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the standard evaluation grid and how to submit model results.
 
 ## License
 
