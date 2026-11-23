@@ -1,8 +1,8 @@
 from contextcollapse.models import Trial
+from contextcollapse.score.matching import answer_in_text, normalize_answer
 from contextcollapse.score.metrics import (
     collapse_length_by_condition,
     collapse_order,
-    normalize_answer,
     score_trial,
 )
 
@@ -25,28 +25,50 @@ def _trial(**kwargs) -> Trial:
 
 def test_normalize_and_match():
     assert normalize_answer('  "Indigo". ') == "indigo"
-    result = score_trial(_trial(), "The answer is 117.")
-    assert result.correct is True
-    result = score_trial(_trial(), "115")
-    assert result.correct is False
+    assert score_trial(_trial(), "The answer is 117.").correct is True
+    assert score_trial(_trial(), "117. It is stated early on.").correct is True
+    assert score_trial(_trial(), "115").correct is False
     # Short gold values must not match inside larger numbers.
-    result = score_trial(_trial(expected="5"), "unanswered length-chars=15234")
-    assert result.correct is False
-    result = score_trial(_trial(expected="5"), "5")
-    assert result.correct is True
+    assert score_trial(_trial(expected="5"), "unanswered length-chars=15234").correct is False
+    assert score_trial(_trial(expected="5"), "5").correct is True
+
+
+def test_decimal_and_comma_matching():
+    assert answer_in_text("18.5 volts", "18.5")
+    assert not answer_in_text("118.5 volts", "18.5")
+    assert not answer_in_text("18.55", "18.5")
+    assert not answer_in_text("6.5", "5")
+    assert answer_in_text("It holds 58400 volumes.", "58,400")
+    assert answer_in_text("Version 4.7.2.", "4.7.2")
+    assert not answer_in_text("Version 4.7.21", "4.7.2")
 
 
 def test_contradiction_labels():
     trial = _trial(
         condition="contradiction",
-        expected="117",
-        metadata={"first_value": "117", "second_value": "119"},
+        expected="123",
+        metadata={"original_value": "117", "corrected_value": "123"},
     )
-    assert score_trial(trial, "117").contradiction_label == "first"
-    assert score_trial(trial, "119").contradiction_label == "second"
-    both = score_trial(trial, "117 or 119")
+    corrected = score_trial(trial, "123")
+    assert corrected.contradiction_label == "corrected"
+    assert corrected.correct is True
+    original = score_trial(trial, "117")
+    assert original.contradiction_label == "original"
+    assert original.correct is False
+    both = score_trial(trial, "117 or 123")
     assert both.contradiction_label == "both"
     assert both.correct is False
+    assert score_trial(trial, "The values conflict.").contradiction_label == "conflict_acknowledged"
+
+
+def test_near_miss_hedging_is_wrong():
+    trial = _trial(
+        condition="near_miss",
+        expected="117",
+        metadata={"lookalike_values": ["115", "118", "121"]},
+    )
+    assert score_trial(trial, "117").correct is True
+    assert score_trial(trial, "117 or 118").correct is False
 
 
 def test_collapse_order():

@@ -1,30 +1,107 @@
-"""Neutral and topic-similar filler text for padding documents."""
+"""Procedurally varied filler text for padding documents.
+
+Filler is digit-free and avoids proper nouns so it cannot collide with probe
+entities or answers.
+"""
 
 from __future__ import annotations
 
 import random
+from collections.abc import Iterator
 
-NEUTRAL_PARAGRAPHS = [
-    "Regional logistics reports summarize warehouse throughput, transfer delays, and seasonal staffing patterns across inland corridors.",
-    "Maintenance crews logged routine inspections of bridges, signal towers, and drainage channels after a week of steady rainfall.",
-    "Committee notes describe agenda revisions, attendance changes, and postponed votes on minor administrative proposals.",
-    "Agricultural bulletins list soil moisture readings, crop rotation schedules, and equipment rental availability for mid-season work.",
-    "Municipal archives retain correspondence about zoning requests, sidewalk repairs, and temporary street closures near markets.",
-    "Survey teams recorded elevation markers, transect observations, and weather conditions during a multi-day field study.",
-    "Library catalogs continue to expand with translated monographs, regional periodicals, and donated manuscript collections.",
-    "Harbor logs mention docking windows, cargo manifests, and tugboat assignments for vessels arriving before nightfall.",
-    "Classroom modules introduce map reading, measurement conversion, and short written responses about local geography.",
-    "Workshop manuals explain tool calibration, safety checklists, and stepwise assembly of modular storage frames.",
-    "Weather summaries note mild temperatures, scattered cloud cover, and light winds across the central plains.",
-    "Transit updates list platform renovations, temporary shuttle routes, and adjusted weekend service intervals.",
-    "Museum labels describe ceramic fragments, trade routes, and conservation methods used for fragile textiles.",
-    "Clinic memos outline appointment reminders, vaccination inventories, and revised waiting-room procedures.",
-    "Financial digests compare quarterly revenues, operating expenses, and contingency reserves for mid-sized firms.",
-    "Park rangers posted trail condition reports, wildlife sightings, and reminders about closed fire pits.",
-    "Engineering notebooks contain torque measurements, material lot numbers, and sketches of revised brackets.",
-    "Community newsletters announce volunteer shifts, fundraising totals, and dates for neighborhood cleanups.",
-    "Language primers provide sample dialogues, vocabulary lists, and short comprehension exercises.",
-    "Shipping invoices itemize crate counts, destination codes, and handling instructions for fragile goods.",
+_SUBJECTS = [
+    "The regional office",
+    "A maintenance crew",
+    "The planning committee",
+    "Field surveyors",
+    "The archive staff",
+    "Harbor clerks",
+    "The transit authority",
+    "A volunteer group",
+    "The library board",
+    "Workshop instructors",
+    "The district council",
+    "Inspection teams",
+    "The procurement desk",
+    "A visiting delegation",
+    "The records department",
+    "Seasonal staff",
+    "The editorial team",
+    "Site supervisors",
+    "The finance subcommittee",
+    "A small working group",
+]
+
+_VERBS = [
+    "reviewed",
+    "documented",
+    "summarized",
+    "postponed",
+    "revised",
+    "catalogued",
+    "inspected",
+    "discussed",
+    "approved",
+    "compared",
+    "reorganized",
+    "circulated",
+    "audited",
+    "drafted",
+    "simplified",
+]
+
+_OBJECTS = [
+    "the drainage schedules",
+    "the staffing rotations",
+    "several equipment inventories",
+    "the visitor guidelines",
+    "the storage layouts",
+    "a set of signage updates",
+    "the training materials",
+    "pending supply orders",
+    "minor route adjustments",
+    "the safety checklists",
+    "the meeting agendas",
+    "older correspondence files",
+    "the cleaning procedures",
+    "a backlog of permit requests",
+    "the shared calendar",
+    "the vendor contracts",
+    "the onboarding notes",
+    "the parking arrangements",
+    "the lighting plans",
+    "the filing conventions",
+]
+
+_TAILS = [
+    "before the end of the season.",
+    "after a series of delays.",
+    "during the weekly meeting.",
+    "with input from local residents.",
+    "ahead of the next inspection cycle.",
+    "without any major objections.",
+    "following a request from management.",
+    "as part of a broader cleanup effort.",
+    "while waiting for further guidance.",
+    "in preparation for the coming quarter.",
+    "after comparing several alternatives.",
+    "to reduce confusion among new staff.",
+    "once the weather had improved.",
+    "at the suggestion of an outside advisor.",
+    "so that the process would be easier to follow.",
+]
+
+_CONNECTIVES = [
+    "Meanwhile,",
+    "Separately,",
+    "In addition,",
+    "Later that week,",
+    "As expected,",
+    "By contrast,",
+    "Around the same time,",
+    "",
+    "",
+    "",
 ]
 
 TOPIC_FILLERS = {
@@ -50,7 +127,7 @@ TOPIC_FILLERS = {
     ],
     "biology": [
         "Field journals note flowering windows, pollinator counts, and soil acidity near stream banks.",
-        "Specimen catalogs record wing spans, coloration variants, and collection coordinates.",
+        "Specimen catalogs record wing spans, coloration variants, and collection sites.",
         "Ecology briefs summarize food webs, invasive species alerts, and habitat restoration plots.",
     ],
     "institutions": [
@@ -84,9 +161,9 @@ TOPIC_FILLERS = {
         "Criticism columns compare phrasing choices, dynamics, and audience reception.",
     ],
     "computing": [
-        "Release notes list scheduler fixes, cache heuristics, and ABI compatibility caveats.",
-        "Bench harnesses report latency percentiles, memory footprints, and thermal throttling.",
-        "Architecture briefs outline interconnect widths, interrupt latency, and DMA paths.",
+        "Release notes list scheduler fixes, cache heuristics, and compatibility caveats.",
+        "Benchmark harnesses report latency percentiles, memory footprints, and thermal throttling.",
+        "Architecture briefs outline interconnect widths, interrupt latency, and memory access paths.",
     ],
     "transport": [
         "Timetables summarize dwell times, crossing gates, and freight priority windows.",
@@ -96,7 +173,7 @@ TOPIC_FILLERS = {
     "literature": [
         "Annotations highlight chapter structure, recurring symbols, and translator footnotes.",
         "Reading lists pair primary texts with essays on form, voice, and reception history.",
-        "Catalog cards record edition numbers, bindings, and provenance stamps.",
+        "Catalog cards record edition details, bindings, and provenance stamps.",
     ],
     "alchemy": [
         "Herbals describe drying racks, decoction times, and storage in amber vials.",
@@ -125,22 +202,78 @@ TOPIC_FILLERS = {
     ],
 }
 
+TOPIC_TERMS = {
+    "chemistry": ["reagent storage", "titration methods", "solvent disposal", "sample labeling"],
+    "geography": ["river surveys", "regional boundaries", "terrain mapping", "settlement records"],
+    "history": ["treaty archives", "census ledgers", "provincial reforms", "old charters"],
+    "engineering": ["load testing", "fastener audits", "prototype reviews", "maintenance intervals"],
+    "biology": ["specimen collection", "habitat surveys", "species catalogs", "field sampling"],
+    "institutions": ["board elections", "membership rules", "endowment reports", "committee charters"],
+    "security": ["access badges", "audit logs", "credential rotation", "incident drills"],
+    "astronomy": ["telescope scheduling", "orbit catalogs", "sky surveys", "instrument calibration"],
+    "materials": ["alloy testing", "hardness trials", "corrosion studies", "casting quality"],
+    "physics": ["detector calibration", "beam alignment", "spectral analysis", "vacuum systems"],
+    "arts": ["concert programs", "gallery loans", "rehearsal schedules", "commission records"],
+    "computing": ["firmware releases", "chip validation", "protocol drafts", "display panels"],
+    "transport": ["timetable changes", "rolling stock", "ferry schedules", "line extensions"],
+    "literature": ["manuscript drafts", "printing records", "author archives", "edition notes"],
+    "alchemy": ["tincture recipes", "herbal stores", "distillation logs", "serum batches"],
+    "logistics": ["terminal throughput", "depot transfers", "freight routing", "berth allocation"],
+    "culture": ["festival planning", "dialect surveys", "household mottos", "folk traditions"],
+    "architecture": ["tower designs", "hall renovations", "facade studies", "structural drawings"],
+    "communications": ["radio licensing", "transmitter upkeep", "gateway configuration", "channel plans"],
+}
 
-def _topic_pool(topic: str) -> list[str]:
-    return TOPIC_FILLERS.get(topic, NEUTRAL_PARAGRAPHS[:3])
+
+def _neutral_sentence(rng: random.Random) -> str:
+    connective = rng.choice(_CONNECTIVES)
+    subject = rng.choice(_SUBJECTS)
+    if connective:
+        subject = subject[0].lower() + subject[1:]
+        prefix = connective + " "
+    else:
+        prefix = ""
+    return f"{prefix}{subject} {rng.choice(_VERBS)} {rng.choice(_OBJECTS)} {rng.choice(_TAILS)}"
+
+
+def _topic_sentence(rng: random.Random, topic: str) -> str:
+    terms = TOPIC_TERMS.get(topic)
+    if not terms:
+        return _neutral_sentence(rng)
+    return (
+        f"{rng.choice(_SUBJECTS)} {rng.choice(_VERBS)} notes on "
+        f"{rng.choice(terms)} {rng.choice(_TAILS)}"
+    )
+
+
+def _neutral_paragraph(rng: random.Random) -> str:
+    return " ".join(_neutral_sentence(rng) for _ in range(rng.randint(2, 4)))
+
+
+def _topic_paragraph(rng: random.Random, topic: str) -> str:
+    lines = [rng.choice(TOPIC_FILLERS[topic])] if topic in TOPIC_FILLERS else []
+    lines.extend(_topic_sentence(rng, topic) for _ in range(rng.randint(1, 3)))
+    rng.shuffle(lines)
+    return " ".join(lines)
+
+
+def iter_filler(
+    rng: random.Random,
+    topic: str | None = None,
+    topic_ratio: float = 0.0,
+) -> Iterator[str]:
+    """Yield an endless stream of varied filler paragraphs.
+
+    With a topic and topic_ratio > 0, that share of paragraphs is drawn from
+    topic-similar text (same domain as the probe, but no probe facts).
+    """
+    while True:
+        if topic and rng.random() < topic_ratio:
+            yield _topic_paragraph(rng, topic)
+        else:
+            yield _neutral_paragraph(rng)
 
 
 def build_filler(rng: random.Random, n_paragraphs: int, topic: str | None = None) -> list[str]:
-    """Return filler paragraphs; topic-similar when topic is set."""
-    if n_paragraphs <= 0:
-        return []
-    if topic:
-        pool = _topic_pool(topic) + NEUTRAL_PARAGRAPHS
-    else:
-        pool = list(NEUTRAL_PARAGRAPHS)
-    out: list[str] = []
-    while len(out) < n_paragraphs:
-        chunk = list(pool)
-        rng.shuffle(chunk)
-        out.extend(chunk)
-    return out[:n_paragraphs]
+    stream = iter_filler(rng, topic=topic, topic_ratio=0.6 if topic else 0.0)
+    return [next(stream) for _ in range(max(0, n_paragraphs))]

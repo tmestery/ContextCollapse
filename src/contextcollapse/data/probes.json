@@ -1,15 +1,19 @@
 {
   "probes": [
     {
-      "id": "zephyrium_atomic",
-      "entity": "Zephyrium",
+      "id": "zentrovium_atomic_number",
+      "entity": "Zentrovium",
       "attribute": "atomic number",
       "value": "117",
-      "alt_value": "119",
-      "near_misses": ["115", "118", "121"],
-      "question": "What is the atomic number of Zephyrium?",
-      "statement": "The atomic number of Zephyrium is 117.",
-      "alt_statement": "The atomic number of Zephyrium is 119.",
+      "alt_value": "123",
+      "near_misses": [
+        {"entity": "Zentrovine", "value": "115"},
+        {"entity": "Zentravium", "value": "118"},
+        {"entity": "Zentrovite", "value": "121"}
+      ],
+      "question": "What is the atomic number of Zentrovium?",
+      "statement": "The atomic number of Zentrovium is 117.",
+      "alt_statement": "The atomic number of Zentrovium is 123.",
       "topic": "chemistry"
     },
     {
@@ -18,43 +22,59 @@
       "attribute": "capital city",
       "value": "Vornath",
       "alt_value": "Mirehold",
-      "near_misses": ["Thalwick", "Brenholt", "Orrhaven"],
+      "near_misses": [
+        {"entity": "Kaldrin", "value": "Thalwick"},
+        {"entity": "Kaldress", "value": "Brenholt"},
+        {"entity": "Keldris", "value": "Orrhaven"}
+      ],
       "question": "What is the capital city of Kaldris?",
       "statement": "The capital city of Kaldris is Vornath.",
       "alt_statement": "The capital city of Kaldris is Mirehold.",
       "topic": "geography"
     },
     {
-      "id": "nymara_year",
+      "id": "nymara_protocol_year",
       "entity": "Nymara Protocol",
       "attribute": "year signed",
       "value": "1847",
       "alt_value": "1853",
-      "near_misses": ["1839", "1861", "1822"],
+      "near_misses": [
+        {"entity": "Nymora Protocol", "value": "1839"},
+        {"entity": "Nymara Accord", "value": "1861"},
+        {"entity": "Namyra Protocol", "value": "1822"}
+      ],
       "question": "In what year was the Nymara Protocol signed?",
       "statement": "The Nymara Protocol was signed in 1847.",
       "alt_statement": "The Nymara Protocol was signed in 1853.",
       "topic": "history"
     },
     {
-      "id": "orbex_mass",
-      "entity": "Orbex-9",
+      "id": "orbravex_mass",
+      "entity": "Orbravex-9",
       "attribute": "mass in kilograms",
       "value": "428",
       "alt_value": "512",
-      "near_misses": ["391", "460", "505"],
-      "question": "What is the mass of Orbex-9 in kilograms?",
-      "statement": "Orbex-9 has a mass of 428 kilograms.",
-      "alt_statement": "Orbex-9 has a mass of 512 kilograms.",
+      "near_misses": [
+        {"entity": "Orbravex-6", "value": "391"},
+        {"entity": "Orbrivex-9", "value": "460"},
+        {"entity": "Orvabrex-9", "value": "505"}
+      ],
+      "question": "What is the mass of Orbravex-9 in kilograms?",
+      "statement": "Orbravex-9 has a mass of 428 kilograms.",
+      "alt_statement": "Orbravex-9 has a mass of 512 kilograms.",
       "topic": "engineering"
     },
     {
-      "id": "trelvine_color",
+      "id": "trelvine_petal_color",
       "entity": "Trelvine flower",
       "attribute": "petal color",
       "value": "indigo",
       "alt_value": "crimson",
-      "near_misses": ["violet", "azure", "scarlet"],
+      "near_misses": [
+        {"entity": "Trelvane flower", "value": "violet"},
+        {"entity": "Trellvine flower", "value": "azure"},
+        {"entity": "Telvrine flower", "value": "scarlet"}
+      ],
       "question": "What color are Trelvine flower petals?",
       "statement": "Trelvine flower petals are indigo.",
       "alt_statement": "Trelvine flower petals are crimson.",
@@ -66,56 +86,76 @@
       "attribute": "founder",
       "value": "Elira Voss",
       "alt_value": "Marten Quill",
-      "near_misses": ["Sera Voss", "Elira Quill", "Marten Voss"],
+      "near_misses": [
+        {"entity": "Quorrath Institute", "value": "Sera Vossel"},
+        {"entity": "Quorath Academy", "value": "Elian Varro"},
+        {"entity": "Qorath Institute", "value": "Marten Vale"}
+      ],
       "question": "Who founded the Quorath Institute?",
       "statement": "The Quorath Institute was founded by Elira Voss.",
       "alt_statement": "The Quorath Institute was founded by Marten Quill.",
       "topic": "institutions"
     },
     {
-      "id": "helion_depth",
-      "entity": "Helion Rift",
+      "id": "halvorne_rift_depth",
+      "entity": "Halvorne Rift",
       "attribute": "depth in meters",
       "value": "9340",
       "alt_value": "8710",
-      "near_misses": ["9020", "9580", "8890"],
-      "question": "What is the depth of the Helion Rift in meters?",
-      "statement": "The Helion Rift is 9340 meters deep.",
-      "alt_statement": "The Helion Rift is 8710 meters deep.",
+      "near_misses": [
+        {"entity": "Halvorin Rift", "value": "9020"},
+        {"entity": "Halverne Rift", "value": "9580"},
+        {"entity": "Halvorne Trench", "value": "8890"}
+      ],
+      "question": "How deep is the Halvorne Rift in meters?",
+      "statement": "The Halvorne Rift is 9340 meters deep.",
+      "alt_statement": "The Halvorne Rift is 8710 meters deep.",
       "topic": "geography"
     },
     {
-      "id": "brask_code",
+      "id": "project_brask_code",
       "entity": "Project Brask",
       "attribute": "access code",
       "value": "XR-7741",
       "alt_value": "XR-2290",
-      "near_misses": ["XR-7742", "XR-7714", "XR-4471"],
+      "near_misses": [
+        {"entity": "Project Brisk", "value": "XR-7742"},
+        {"entity": "Project Bresk", "value": "XR-7714"},
+        {"entity": "Program Brask", "value": "XR-4471"}
+      ],
       "question": "What is the access code for Project Brask?",
       "statement": "The access code for Project Brask is XR-7741.",
       "alt_statement": "The access code for Project Brask is XR-2290.",
       "topic": "security"
     },
     {
-      "id": "solenne_moons",
-      "entity": "Solenne",
+      "id": "solvareth_moons",
+      "entity": "Solvareth",
       "attribute": "number of moons",
       "value": "5",
       "alt_value": "7",
-      "near_misses": ["3", "4", "6"],
-      "question": "How many moons does Solenne have?",
-      "statement": "Solenne has 5 moons.",
-      "alt_statement": "Solenne has 7 moons.",
+      "near_misses": [
+        {"entity": "Solvaris", "value": "3"},
+        {"entity": "Selvareth", "value": "4"},
+        {"entity": "Solvarine", "value": "6"}
+      ],
+      "question": "How many moons does Solvareth have?",
+      "statement": "Solvareth has 5 moons.",
+      "alt_statement": "Solvareth has 7 moons.",
       "topic": "astronomy"
     },
     {
-      "id": "vardel_temperature",
+      "id": "vardel_alloy_melting_point",
       "entity": "Vardel alloy",
       "attribute": "melting point in Celsius",
       "value": "1632",
       "alt_value": "1488",
-      "near_misses": ["1590", "1675", "1520"],
-      "question": "What is the melting point of Vardel alloy in Celsius?",
+      "near_misses": [
+        {"entity": "Vardell alloy", "value": "1590"},
+        {"entity": "Verdal alloy", "value": "1675"},
+        {"entity": "Vardel steel", "value": "1520"}
+      ],
+      "question": "What is the melting point of Vardel alloy in degrees Celsius?",
       "statement": "Vardel alloy melts at 1632 degrees Celsius.",
       "alt_statement": "Vardel alloy melts at 1488 degrees Celsius.",
       "topic": "materials"
@@ -126,7 +166,11 @@
       "attribute": "population",
       "value": "2.4 million",
       "alt_value": "3.1 million",
-      "near_misses": ["2.1 million", "2.8 million", "1.9 million"],
+      "near_misses": [
+        {"entity": "Pexara", "value": "2.1 million"},
+        {"entity": "Paxora", "value": "2.8 million"},
+        {"entity": "Pexorra", "value": "1.9 million"}
+      ],
       "question": "What is the population of Pexora?",
       "statement": "Pexora has a population of 2.4 million.",
       "alt_statement": "Pexora has a population of 3.1 million.",
@@ -138,43 +182,59 @@
       "attribute": "emission wavelength in nanometers",
       "value": "612",
       "alt_value": "587",
-      "near_misses": ["598", "624", "605"],
+      "near_misses": [
+        {"entity": "Ionath crystal", "value": "598"},
+        {"entity": "Ioneth prism", "value": "624"},
+        {"entity": "Ionerth crystal", "value": "605"}
+      ],
       "question": "What is the emission wavelength of Ioneth crystal in nanometers?",
       "statement": "Ioneth crystal emits light at 612 nanometers.",
       "alt_statement": "Ioneth crystal emits light at 587 nanometers.",
       "topic": "physics"
     },
     {
-      "id": "mistral_composer",
-      "entity": "Canticle of Mistral",
+      "id": "ostrevane_composer",
+      "entity": "Canticle of Ostrevane",
       "attribute": "composer",
       "value": "Liora Fen",
       "alt_value": "Aden Corse",
-      "near_misses": ["Liora Corse", "Aden Fen", "Nora Fen"],
-      "question": "Who composed the Canticle of Mistral?",
-      "statement": "The Canticle of Mistral was composed by Liora Fen.",
-      "alt_statement": "The Canticle of Mistral was composed by Aden Corse.",
+      "near_misses": [
+        {"entity": "Canticle of Ostravine", "value": "Nora Fenn"},
+        {"entity": "Canticle of Ostrevan", "value": "Lior Fenwick"},
+        {"entity": "Hymn of Ostrevane", "value": "Aden Corsby"}
+      ],
+      "question": "Who composed the Canticle of Ostrevane?",
+      "statement": "The Canticle of Ostrevane was composed by Liora Fen.",
+      "alt_statement": "The Canticle of Ostrevane was composed by Aden Corse.",
       "topic": "arts"
     },
     {
-      "id": "glypher_bits",
-      "entity": "Glypher chip",
+      "id": "glyphorn_bit_width",
+      "entity": "Glyphorn chip",
       "attribute": "bit width",
       "value": "96",
       "alt_value": "128",
-      "near_misses": ["64", "80", "112"],
-      "question": "What is the bit width of the Glypher chip?",
-      "statement": "The Glypher chip has a bit width of 96.",
-      "alt_statement": "The Glypher chip has a bit width of 128.",
+      "near_misses": [
+        {"entity": "Glyphon chip", "value": "64"},
+        {"entity": "Glyphorn core", "value": "80"},
+        {"entity": "Glyphern chip", "value": "112"}
+      ],
+      "question": "What is the bit width of the Glyphorn chip?",
+      "statement": "The Glyphorn chip has a bit width of 96.",
+      "alt_statement": "The Glyphorn chip has a bit width of 128.",
       "topic": "computing"
     },
     {
-      "id": "ravenspur_speed",
+      "id": "ravenspur_top_speed",
       "entity": "Ravenspur train",
       "attribute": "top speed in km/h",
       "value": "417",
       "alt_value": "389",
-      "near_misses": ["401", "430", "375"],
+      "near_misses": [
+        {"entity": "Ravensper train", "value": "401"},
+        {"entity": "Ravenspire train", "value": "430"},
+        {"entity": "Ravenspur tram", "value": "375"}
+      ],
       "question": "What is the top speed of the Ravenspur train in km/h?",
       "statement": "The Ravenspur train has a top speed of 417 km/h.",
       "alt_statement": "The Ravenspur train has a top speed of 389 km/h.",
@@ -186,43 +246,59 @@
       "attribute": "number of pages",
       "value": "864",
       "alt_value": "912",
-      "near_misses": ["840", "888", "796"],
+      "near_misses": [
+        {"entity": "Book of Thrennody", "value": "840"},
+        {"entity": "Scroll of Threnody", "value": "888"},
+        {"entity": "Book of Threnodia", "value": "796"}
+      ],
       "question": "How many pages are in the Book of Threnody?",
       "statement": "The Book of Threnody has 864 pages.",
       "alt_statement": "The Book of Threnody has 912 pages.",
       "topic": "literature"
     },
     {
-      "id": "cinderwell_year",
+      "id": "cinderwell_bridge_year",
       "entity": "Cinderwell Bridge",
       "attribute": "year completed",
       "value": "1912",
       "alt_value": "1908",
-      "near_misses": ["1910", "1915", "1905"],
+      "near_misses": [
+        {"entity": "Cinderwall Bridge", "value": "1910"},
+        {"entity": "Cinderwell Viaduct", "value": "1915"},
+        {"entity": "Cindervell Bridge", "value": "1905"}
+      ],
       "question": "In what year was the Cinderwell Bridge completed?",
       "statement": "The Cinderwell Bridge was completed in 1912.",
       "alt_statement": "The Cinderwell Bridge was completed in 1908.",
       "topic": "history"
     },
     {
-      "id": "aetheris_gravity",
-      "entity": "Aetheris",
+      "id": "aetherindel_gravity",
+      "entity": "Aetherindel",
       "attribute": "surface gravity in g",
       "value": "0.73",
       "alt_value": "0.91",
-      "near_misses": ["0.68", "0.79", "0.85"],
-      "question": "What is the surface gravity of Aetheris in g?",
-      "statement": "Aetheris has a surface gravity of 0.73 g.",
-      "alt_statement": "Aetheris has a surface gravity of 0.91 g.",
+      "near_misses": [
+        {"entity": "Aetherindal", "value": "0.68"},
+        {"entity": "Aethrindel", "value": "0.79"},
+        {"entity": "Aetherindor", "value": "0.85"}
+      ],
+      "question": "What is the surface gravity of Aetherindel in g?",
+      "statement": "Aetherindel has a surface gravity of 0.73 g.",
+      "alt_statement": "Aetherindel has a surface gravity of 0.91 g.",
       "topic": "astronomy"
     },
     {
-      "id": "nokturn_ingredient",
+      "id": "nokturn_serum_ingredient",
       "entity": "Nokturn serum",
       "attribute": "primary ingredient",
       "value": "lumenite",
       "alt_value": "shadebark",
-      "near_misses": ["lumicite", "netherite", "glowroot"],
+      "near_misses": [
+        {"entity": "Noktern serum", "value": "lumicite"},
+        {"entity": "Nokturn tonic", "value": "glowroot"},
+        {"entity": "Nocturn serum", "value": "duskmoss"}
+      ],
       "question": "What is the primary ingredient in Nokturn serum?",
       "statement": "The primary ingredient in Nokturn serum is lumenite.",
       "alt_statement": "The primary ingredient in Nokturn serum is shadebark.",
@@ -234,7 +310,11 @@
       "attribute": "distance from Core Hub in kilometers",
       "value": "2840",
       "alt_value": "3190",
-      "near_misses": ["2710", "2950", "3080"],
+      "near_misses": [
+        {"entity": "Fellspath Station", "value": "2710"},
+        {"entity": "Felspath Depot", "value": "2950"},
+        {"entity": "Falspath Station", "value": "3080"}
+      ],
       "question": "How many kilometers is Felspath Station from Core Hub?",
       "statement": "Felspath Station is 2840 kilometers from Core Hub.",
       "alt_statement": "Felspath Station is 3190 kilometers from Core Hub.",
@@ -246,34 +326,46 @@
       "attribute": "half-life in hours",
       "value": "36",
       "alt_value": "48",
-      "near_misses": ["24", "30", "42"],
+      "near_misses": [
+        {"entity": "Umbrinex-41", "value": "24"},
+        {"entity": "Umbranex-14", "value": "30"},
+        {"entity": "Umbrinox-14", "value": "42"}
+      ],
       "question": "What is the half-life of Umbrinex-14 in hours?",
       "statement": "Umbrinex-14 has a half-life of 36 hours.",
       "alt_statement": "Umbrinex-14 has a half-life of 48 hours.",
       "topic": "chemistry"
     },
     {
-      "id": "skarth_motto",
+      "id": "house_skarth_motto",
       "entity": "House Skarth",
       "attribute": "motto",
       "value": "Steel before silence",
       "alt_value": "Honor before dawn",
-      "near_misses": ["Steel before dawn", "Silence before steel", "Honor before silence"],
+      "near_misses": [
+        {"entity": "House Skarrth", "value": "Iron before silence"},
+        {"entity": "House Skorth", "value": "Steel beneath silence"},
+        {"entity": "House Starth", "value": "Stone before silence"}
+      ],
       "question": "What is the motto of House Skarth?",
       "statement": "The motto of House Skarth is \"Steel before silence\".",
       "alt_statement": "The motto of House Skarth is \"Honor before dawn\".",
       "topic": "culture"
     },
     {
-      "id": "prismark_resolution",
-      "entity": "Prismark display",
+      "id": "prythex_resolution",
+      "entity": "Prythex display",
       "attribute": "native resolution",
       "value": "3840x2160",
       "alt_value": "2560x1440",
-      "near_misses": ["3840x2400", "3200x1800", "4096x2160"],
-      "question": "What is the native resolution of the Prismark display?",
-      "statement": "The Prismark display has a native resolution of 3840x2160.",
-      "alt_statement": "The Prismark display has a native resolution of 2560x1440.",
+      "near_misses": [
+        {"entity": "Prythax display", "value": "3840x2400"},
+        {"entity": "Prythex panel", "value": "3200x1800"},
+        {"entity": "Pyrthex display", "value": "4096x2160"}
+      ],
+      "question": "What is the native resolution of the Prythex display?",
+      "statement": "The Prythex display has a native resolution of 3840x2160.",
+      "alt_statement": "The Prythex display has a native resolution of 2560x1440.",
       "topic": "computing"
     },
     {
@@ -282,8 +374,12 @@
       "attribute": "protected species count",
       "value": "147",
       "alt_value": "162",
-      "near_misses": ["139", "155", "171"],
-      "question": "How many protected species are in the Dellorin Preserve?",
+      "near_misses": [
+        {"entity": "Dellorin Reserve", "value": "139"},
+        {"entity": "Dellarin Preserve", "value": "155"},
+        {"entity": "Delloran Preserve", "value": "171"}
+      ],
+      "question": "How many species does the Dellorin Preserve protect?",
       "statement": "The Dellorin Preserve protects 147 species.",
       "alt_statement": "The Dellorin Preserve protects 162 species.",
       "topic": "biology"
@@ -293,35 +389,47 @@
       "entity": "Wyrdlock battery",
       "attribute": "nominal voltage",
       "value": "18.5",
-      "alt_value": "22.0",
-      "near_misses": ["16.8", "19.2", "21.0"],
-      "question": "What is the nominal voltage of a Wyrdlock battery?",
+      "alt_value": "21.6",
+      "near_misses": [
+        {"entity": "Wyrdlok battery", "value": "16.8"},
+        {"entity": "Wyrdlock cell", "value": "19.2"},
+        {"entity": "Wyrdlatch battery", "value": "20.4"}
+      ],
+      "question": "What is the nominal voltage of a Wyrdlock battery in volts?",
       "statement": "A Wyrdlock battery has a nominal voltage of 18.5 volts.",
-      "alt_statement": "A Wyrdlock battery has a nominal voltage of 22.0 volts.",
+      "alt_statement": "A Wyrdlock battery has a nominal voltage of 21.6 volts.",
       "topic": "engineering"
     },
     {
-      "id": "cairn_architect",
-      "entity": "Cairn Tower",
+      "id": "varcairn_architect",
+      "entity": "Varcairn Tower",
       "attribute": "architect",
       "value": "Ysolde Marrow",
       "alt_value": "Perrin Vale",
-      "near_misses": ["Ysolde Vale", "Perrin Marrow", "Isolde Marrow"],
-      "question": "Who was the architect of Cairn Tower?",
-      "statement": "Cairn Tower was designed by Ysolde Marrow.",
-      "alt_statement": "Cairn Tower was designed by Perrin Vale.",
+      "near_misses": [
+        {"entity": "Varcairn Spire", "value": "Isolde Marlow"},
+        {"entity": "Varkairn Tower", "value": "Ysolde Barrow"},
+        {"entity": "Vercairn Tower", "value": "Perrin Marsh"}
+      ],
+      "question": "Who designed Varcairn Tower?",
+      "statement": "Varcairn Tower was designed by Ysolde Marrow.",
+      "alt_statement": "Varcairn Tower was designed by Perrin Vale.",
       "topic": "architecture"
     },
     {
-      "id": "nexil_channels",
-      "entity": "Nexil radio",
+      "id": "nexivane_channels",
+      "entity": "Nexivane radio",
       "attribute": "number of channels",
       "value": "64",
       "alt_value": "48",
-      "near_misses": ["32", "56", "72"],
-      "question": "How many channels does Nexil radio support?",
-      "statement": "Nexil radio supports 64 channels.",
-      "alt_statement": "Nexil radio supports 48 channels.",
+      "near_misses": [
+        {"entity": "Nexivain radio", "value": "32"},
+        {"entity": "Nexivane beacon", "value": "56"},
+        {"entity": "Nexavane radio", "value": "72"}
+      ],
+      "question": "How many channels does the Nexivane radio support?",
+      "statement": "The Nexivane radio supports 64 channels.",
+      "alt_statement": "The Nexivane radio supports 48 channels.",
       "topic": "communications"
     },
     {
@@ -330,22 +438,30 @@
       "attribute": "number of berths",
       "value": "28",
       "alt_value": "34",
-      "near_misses": ["22", "30", "36"],
-      "question": "How many berths are at the Ashenport docks?",
+      "near_misses": [
+        {"entity": "Ashenford docks", "value": "22"},
+        {"entity": "Ashenport wharf", "value": "30"},
+        {"entity": "Ashinport docks", "value": "36"}
+      ],
+      "question": "How many berths do the Ashenport docks have?",
       "statement": "The Ashenport docks have 28 berths.",
       "alt_statement": "The Ashenport docks have 34 berths.",
       "topic": "logistics"
     },
     {
-      "id": "lumen_duration",
-      "entity": "Lumen Festival",
+      "id": "quillmere_festival_duration",
+      "entity": "Quillmere Lantern Festival",
       "attribute": "duration in days",
       "value": "11",
       "alt_value": "9",
-      "near_misses": ["7", "10", "14"],
-      "question": "How many days does the Lumen Festival last?",
-      "statement": "The Lumen Festival lasts 11 days.",
-      "alt_statement": "The Lumen Festival lasts 9 days.",
+      "near_misses": [
+        {"entity": "Quillmere Harvest Festival", "value": "7"},
+        {"entity": "Quilmere Lantern Festival", "value": "10"},
+        {"entity": "Quillmore Lantern Festival", "value": "14"}
+      ],
+      "question": "How many days does the Quillmere Lantern Festival last?",
+      "statement": "The Quillmere Lantern Festival lasts 11 days.",
+      "alt_statement": "The Quillmere Lantern Festival lasts 9 days.",
       "topic": "culture"
     },
     {
@@ -354,11 +470,495 @@
       "attribute": "operating pressure in atmospheres",
       "value": "4.2",
       "alt_value": "3.6",
-      "near_misses": ["3.9", "4.5", "5.0"],
+      "near_misses": [
+        {"entity": "Torvax chamber", "value": "3.9"},
+        {"entity": "Torvex vessel", "value": "4.5"},
+        {"entity": "Turvex chamber", "value": "5.1"}
+      ],
       "question": "What is the operating pressure of the Torvex chamber in atmospheres?",
       "statement": "The Torvex chamber operates at 4.2 atmospheres.",
       "alt_statement": "The Torvex chamber operates at 3.6 atmospheres.",
       "topic": "engineering"
+    },
+    {
+      "id": "belmorrow_river_length",
+      "entity": "Belmorrow River",
+      "attribute": "length in kilometers",
+      "value": "1286",
+      "alt_value": "1154",
+      "near_misses": [
+        {"entity": "Belmarrow River", "value": "1219"},
+        {"entity": "Belmorrow Canal", "value": "1302"},
+        {"entity": "Bellmorrow River", "value": "1177"}
+      ],
+      "question": "How long is the Belmorrow River in kilometers?",
+      "statement": "The Belmorrow River is 1286 kilometers long.",
+      "alt_statement": "The Belmorrow River is 1154 kilometers long.",
+      "topic": "geography"
+    },
+    {
+      "id": "tessarine_first_mayor",
+      "entity": "Tessarine City",
+      "attribute": "first mayor",
+      "value": "Corvin Ashby",
+      "alt_value": "Mira Holloway",
+      "near_misses": [
+        {"entity": "Tessaline City", "value": "Corwin Ashe"},
+        {"entity": "Tessarine Port", "value": "Calvin Ashford"},
+        {"entity": "Tesserine City", "value": "Corvin Abbot"}
+      ],
+      "question": "Who was the first mayor of Tessarine City?",
+      "statement": "The first mayor of Tessarine City was Corvin Ashby.",
+      "alt_statement": "The first mayor of Tessarine City was Mira Holloway.",
+      "topic": "history"
+    },
+    {
+      "id": "drevik_frequency",
+      "entity": "Drevik transmitter",
+      "attribute": "broadcast frequency in megahertz",
+      "value": "147.3",
+      "alt_value": "152.8",
+      "near_misses": [
+        {"entity": "Dravik transmitter", "value": "146.9"},
+        {"entity": "Drevik relay", "value": "148.1"},
+        {"entity": "Drevick transmitter", "value": "145.7"}
+      ],
+      "question": "At what frequency in megahertz does the Drevik transmitter broadcast?",
+      "statement": "The Drevik transmitter broadcasts at 147.3 megahertz.",
+      "alt_statement": "The Drevik transmitter broadcasts at 152.8 megahertz.",
+      "topic": "communications"
+    },
+    {
+      "id": "sorrelin_enzyme_temperature",
+      "entity": "Sorrelin enzyme",
+      "attribute": "optimal temperature in Celsius",
+      "value": "47",
+      "alt_value": "39",
+      "near_misses": [
+        {"entity": "Sorrelan enzyme", "value": "42"},
+        {"entity": "Sorrelin protein", "value": "51"},
+        {"entity": "Sarrelin enzyme", "value": "44"}
+      ],
+      "question": "At what temperature in degrees Celsius does the Sorrelin enzyme work best?",
+      "statement": "The Sorrelin enzyme works best at 47 degrees Celsius.",
+      "alt_statement": "The Sorrelin enzyme works best at 39 degrees Celsius.",
+      "topic": "biology"
+    },
+    {
+      "id": "kestrova_launch_year",
+      "entity": "Kestrova-3 satellite",
+      "attribute": "launch year",
+      "value": "1998",
+      "alt_value": "2004",
+      "near_misses": [
+        {"entity": "Kestrova-5 satellite", "value": "2001"},
+        {"entity": "Kestrava-3 satellite", "value": "1996"},
+        {"entity": "Kestrova-3 probe", "value": "2003"}
+      ],
+      "question": "In what year was the Kestrova-3 satellite launched?",
+      "statement": "The Kestrova-3 satellite was launched in 1998.",
+      "alt_statement": "The Kestrova-3 satellite was launched in 2004.",
+      "topic": "astronomy"
+    },
+    {
+      "id": "marrowind_library_volumes",
+      "entity": "Marrowind Library",
+      "attribute": "number of volumes",
+      "value": "58,400",
+      "alt_value": "61,200",
+      "near_misses": [
+        {"entity": "Marrowend Library", "value": "57,900"},
+        {"entity": "Marrowind Archive", "value": "59,100"},
+        {"entity": "Marowind Library", "value": "55,600"}
+      ],
+      "question": "How many volumes does the Marrowind Library hold?",
+      "statement": "The Marrowind Library holds 58,400 volumes.",
+      "alt_statement": "The Marrowind Library holds 61,200 volumes.",
+      "topic": "institutions"
+    },
+    {
+      "id": "vault_seventeen_combination",
+      "entity": "Vault Seventeen",
+      "attribute": "combination",
+      "value": "4-19-33",
+      "alt_value": "7-21-08",
+      "near_misses": [
+        {"entity": "Vault Seventy", "value": "4-19-38"},
+        {"entity": "Vault Sixteen", "value": "4-91-33"},
+        {"entity": "Vault Severn", "value": "9-19-33"}
+      ],
+      "question": "What is the combination for Vault Seventeen?",
+      "statement": "The combination for Vault Seventeen is 4-19-33.",
+      "alt_statement": "The combination for Vault Seventeen is 7-21-08.",
+      "topic": "security"
+    },
+    {
+      "id": "litharite_hardness",
+      "entity": "Litharite",
+      "attribute": "Mohs hardness",
+      "value": "6.5",
+      "alt_value": "7.5",
+      "near_misses": [
+        {"entity": "Lytharite", "value": "6.0"},
+        {"entity": "Litharine", "value": "7.0"},
+        {"entity": "Lithorite", "value": "5.5"}
+      ],
+      "question": "What is the Mohs hardness of Litharite?",
+      "statement": "Litharite has a Mohs hardness of 6.5.",
+      "alt_statement": "Litharite has a Mohs hardness of 7.5.",
+      "topic": "materials"
+    },
+    {
+      "id": "corvane_sound_speed",
+      "entity": "Corvane gas",
+      "attribute": "speed of sound in meters per second",
+      "value": "742",
+      "alt_value": "815",
+      "near_misses": [
+        {"entity": "Corvine gas", "value": "768"},
+        {"entity": "Corvane vapor", "value": "731"},
+        {"entity": "Carvane gas", "value": "790"}
+      ],
+      "question": "How fast does sound travel through Corvane gas in meters per second?",
+      "statement": "Sound travels through Corvane gas at 742 meters per second.",
+      "alt_statement": "Sound travels through Corvane gas at 815 meters per second.",
+      "topic": "physics"
+    },
+    {
+      "id": "veylmarch_premiere_city",
+      "entity": "Veylmarch",
+      "attribute": "premiere city",
+      "value": "Ostbridge",
+      "alt_value": "Callowfen",
+      "near_misses": [
+        {"entity": "Veylmarsh", "value": "Eastbridge"},
+        {"entity": "Vaylmarch", "value": "Ostbury"},
+        {"entity": "Veilmarch", "value": "Ashbridge"}
+      ],
+      "question": "In which city did the opera Veylmarch premiere?",
+      "statement": "The opera Veylmarch premiered in Ostbridge.",
+      "alt_statement": "The opera Veylmarch premiered in Callowfen.",
+      "topic": "arts"
+    },
+    {
+      "id": "tamberline_scheduler_version",
+      "entity": "Tamberline OS",
+      "attribute": "scheduler version",
+      "value": "4.7.2",
+      "alt_value": "5.1.0",
+      "near_misses": [
+        {"entity": "Tamberlane OS", "value": "4.7.1"},
+        {"entity": "Tamberline RT", "value": "4.2.7"},
+        {"entity": "Tamburline OS", "value": "4.8.2"}
+      ],
+      "question": "Which scheduler version does Tamberline OS ship with?",
+      "statement": "Tamberline OS ships with scheduler version 4.7.2.",
+      "alt_statement": "Tamberline OS ships with scheduler version 5.1.0.",
+      "topic": "computing"
+    },
+    {
+      "id": "whistlecombe_ferry_time",
+      "entity": "Whistlecombe ferry",
+      "attribute": "crossing time in minutes",
+      "value": "95",
+      "alt_value": "110",
+      "near_misses": [
+        {"entity": "Whistlecomb ferry", "value": "85"},
+        {"entity": "Whistlecombe barge", "value": "100"},
+        {"entity": "Wistlecombe ferry", "value": "90"}
+      ],
+      "question": "How many minutes does the Whistlecombe ferry crossing take?",
+      "statement": "The Whistlecombe ferry crossing takes 95 minutes.",
+      "alt_statement": "The Whistlecombe ferry crossing takes 110 minutes.",
+      "topic": "transport"
+    },
+    {
+      "id": "saltwick_ledger_author",
+      "entity": "The Saltwick Ledger",
+      "attribute": "author",
+      "value": "Hessa Morrow",
+      "alt_value": "Joren Pike",
+      "near_misses": [
+        {"entity": "The Saltwich Ledger", "value": "Hessa Marlow"},
+        {"entity": "The Saltwick Letters", "value": "Tessa Morrow"},
+        {"entity": "The Seltwick Ledger", "value": "Hessa Morrin"}
+      ],
+      "question": "Who wrote The Saltwick Ledger?",
+      "statement": "The Saltwick Ledger was written by Hessa Morrow.",
+      "alt_statement": "The Saltwick Ledger was written by Joren Pike.",
+      "topic": "literature"
+    },
+    {
+      "id": "brannock_steep_days",
+      "entity": "Brannock tincture",
+      "attribute": "steeping time in days",
+      "value": "14",
+      "alt_value": "21",
+      "near_misses": [
+        {"entity": "Brannick tincture", "value": "12"},
+        {"entity": "Brannock elixir", "value": "18"},
+        {"entity": "Brennock tincture", "value": "16"}
+      ],
+      "question": "How many days must Brannock tincture steep?",
+      "statement": "Brannock tincture must steep for 14 days.",
+      "alt_statement": "Brannock tincture must steep for 21 days.",
+      "topic": "alchemy"
+    },
+    {
+      "id": "quayford_daily_containers",
+      "entity": "Quayford terminal",
+      "attribute": "containers handled per day",
+      "value": "3,450",
+      "alt_value": "4,120",
+      "near_misses": [
+        {"entity": "Quayfield terminal", "value": "3,380"},
+        {"entity": "Quayford depot", "value": "3,560"},
+        {"entity": "Kayford terminal", "value": "3,240"}
+      ],
+      "question": "How many containers per day does the Quayford terminal handle?",
+      "statement": "The Quayford terminal handles 3,450 containers per day.",
+      "alt_statement": "The Quayford terminal handles 4,120 containers per day.",
+      "topic": "logistics"
+    },
+    {
+      "id": "ollanthe_vowels",
+      "entity": "Ollanthe dialect",
+      "attribute": "number of vowel sounds",
+      "value": "23",
+      "alt_value": "19",
+      "near_misses": [
+        {"entity": "Ollanth dialect", "value": "21"},
+        {"entity": "Olanthe dialect", "value": "25"},
+        {"entity": "Ollanthe creole", "value": "18"}
+      ],
+      "question": "How many vowel sounds does the Ollanthe dialect have?",
+      "statement": "The Ollanthe dialect has 23 vowel sounds.",
+      "alt_statement": "The Ollanthe dialect has 19 vowel sounds.",
+      "topic": "culture"
+    },
+    {
+      "id": "pellridge_hall_floors",
+      "entity": "Pellridge Hall",
+      "attribute": "number of floors",
+      "value": "37",
+      "alt_value": "42",
+      "near_misses": [
+        {"entity": "Pellbridge Hall", "value": "35"},
+        {"entity": "Pellridge Tower", "value": "39"},
+        {"entity": "Pelridge Hall", "value": "33"}
+      ],
+      "question": "How many floors does Pellridge Hall have?",
+      "statement": "Pellridge Hall has 37 floors.",
+      "alt_statement": "Pellridge Hall has 42 floors.",
+      "topic": "architecture"
+    },
+    {
+      "id": "vexholm_comet_period",
+      "entity": "Vexholm Comet",
+      "attribute": "orbital period in years",
+      "value": "83",
+      "alt_value": "76",
+      "near_misses": [
+        {"entity": "Vexhalm Comet", "value": "79"},
+        {"entity": "Vexholm Asteroid", "value": "88"},
+        {"entity": "Voxholm Comet", "value": "81"}
+      ],
+      "question": "What is the orbital period of Vexholm Comet in years?",
+      "statement": "Vexholm Comet has an orbital period of 83 years.",
+      "alt_statement": "Vexholm Comet has an orbital period of 76 years.",
+      "topic": "astronomy"
+    },
+    {
+      "id": "merriden_treaty_signatories",
+      "entity": "Treaty of Merriden",
+      "attribute": "number of signatory states",
+      "value": "9",
+      "alt_value": "12",
+      "near_misses": [
+        {"entity": "Treaty of Merridan", "value": "8"},
+        {"entity": "Pact of Merriden", "value": "11"},
+        {"entity": "Treaty of Morriden", "value": "7"}
+      ],
+      "question": "How many states signed the Treaty of Merriden?",
+      "statement": "The Treaty of Merriden was signed by 9 states.",
+      "alt_statement": "The Treaty of Merriden was signed by 12 states.",
+      "topic": "history"
+    },
+    {
+      "id": "calvessa_reagent_color",
+      "entity": "Calvessa reagent",
+      "attribute": "color when heated",
+      "value": "teal",
+      "alt_value": "amber",
+      "near_misses": [
+        {"entity": "Calvesta reagent", "value": "turquoise"},
+        {"entity": "Calvessa solution", "value": "jade"},
+        {"entity": "Kalvessa reagent", "value": "cyan"}
+      ],
+      "question": "What color does Calvessa reagent turn when heated?",
+      "statement": "Calvessa reagent turns teal when heated.",
+      "alt_statement": "Calvessa reagent turns amber when heated.",
+      "topic": "chemistry"
+    },
+    {
+      "id": "orrenwick_beetle_lifespan",
+      "entity": "Orrenwick beetle",
+      "attribute": "lifespan in days",
+      "value": "19",
+      "alt_value": "26",
+      "near_misses": [
+        {"entity": "Orrenwyck beetle", "value": "17"},
+        {"entity": "Orrenwick moth", "value": "22"},
+        {"entity": "Orranwick beetle", "value": "21"}
+      ],
+      "question": "How many days does the Orrenwick beetle live?",
+      "statement": "The Orrenwick beetle lives for 19 days.",
+      "alt_statement": "The Orrenwick beetle lives for 26 days.",
+      "topic": "biology"
+    },
+    {
+      "id": "sterrow_foundation_year",
+      "entity": "Sterrow Foundation",
+      "attribute": "year established",
+      "value": "1964",
+      "alt_value": "1971",
+      "near_misses": [
+        {"entity": "Sterrow Trust", "value": "1958"},
+        {"entity": "Starrow Foundation", "value": "1967"},
+        {"entity": "Sterow Foundation", "value": "1962"}
+      ],
+      "question": "In what year was the Sterrow Foundation established?",
+      "statement": "The Sterrow Foundation was established in 1964.",
+      "alt_statement": "The Sterrow Foundation was established in 1971.",
+      "topic": "institutions"
+    },
+    {
+      "id": "hollinmark_gateway_port",
+      "entity": "Hollinmark gateway",
+      "attribute": "listening port",
+      "value": "7319",
+      "alt_value": "6022",
+      "near_misses": [
+        {"entity": "Hollinmark relay", "value": "7391"},
+        {"entity": "Hollenmark gateway", "value": "7139"},
+        {"entity": "Hollinmarch gateway", "value": "7320"}
+      ],
+      "question": "Which port does the Hollinmark gateway listen on?",
+      "statement": "The Hollinmark gateway listens on port 7319.",
+      "alt_statement": "The Hollinmark gateway listens on port 6022.",
+      "topic": "security"
+    },
+    {
+      "id": "dravenna_bridge_span",
+      "entity": "Dravenna Bridge",
+      "attribute": "main span in meters",
+      "value": "684",
+      "alt_value": "715",
+      "near_misses": [
+        {"entity": "Dravena Bridge", "value": "648"},
+        {"entity": "Dravenna Viaduct", "value": "702"},
+        {"entity": "Drevenna Bridge", "value": "690"}
+      ],
+      "question": "What is the main span of the Dravenna Bridge in meters?",
+      "statement": "The Dravenna Bridge has a main span of 684 meters.",
+      "alt_statement": "The Dravenna Bridge has a main span of 715 meters.",
+      "topic": "engineering"
+    },
+    {
+      "id": "iselgrove_conductivity",
+      "entity": "Iselgrove ceramic",
+      "attribute": "thermal conductivity in watts per meter-kelvin",
+      "value": "3.8",
+      "alt_value": "5.2",
+      "near_misses": [
+        {"entity": "Iselgrave ceramic", "value": "3.3"},
+        {"entity": "Iselgrove glass", "value": "4.1"},
+        {"entity": "Islegrove ceramic", "value": "3.6"}
+      ],
+      "question": "What is the thermal conductivity of Iselgrove ceramic in watts per meter-kelvin?",
+      "statement": "Iselgrove ceramic has a thermal conductivity of 3.8 watts per meter-kelvin.",
+      "alt_statement": "Iselgrove ceramic has a thermal conductivity of 5.2 watts per meter-kelvin.",
+      "topic": "materials"
+    },
+    {
+      "id": "kethrion_lifetime",
+      "entity": "Kethrion particle",
+      "attribute": "lifetime in microseconds",
+      "value": "2.6",
+      "alt_value": "4.1",
+      "near_misses": [
+        {"entity": "Kethrian particle", "value": "2.2"},
+        {"entity": "Kethrion meson", "value": "2.9"},
+        {"entity": "Kathrion particle", "value": "3.1"}
+      ],
+      "question": "What is the lifetime of the Kethrion particle in microseconds?",
+      "statement": "The Kethrion particle has a lifetime of 2.6 microseconds.",
+      "alt_statement": "The Kethrion particle has a lifetime of 4.1 microseconds.",
+      "topic": "physics"
+    },
+    {
+      "id": "lowmarsh_gallery_paintings",
+      "entity": "Lowmarsh Gallery",
+      "attribute": "number of paintings on display",
+      "value": "312",
+      "alt_value": "287",
+      "near_misses": [
+        {"entity": "Lowmarch Gallery", "value": "321"},
+        {"entity": "Lowmarsh Museum", "value": "305"},
+        {"entity": "Lomarsh Gallery", "value": "298"}
+      ],
+      "question": "How many paintings does the Lowmarsh Gallery display?",
+      "statement": "The Lowmarsh Gallery displays 312 paintings.",
+      "alt_statement": "The Lowmarsh Gallery displays 287 paintings.",
+      "topic": "arts"
+    },
+    {
+      "id": "fenwhistle_packet_size",
+      "entity": "Fenwhistle protocol",
+      "attribute": "default packet size in bytes",
+      "value": "1472",
+      "alt_value": "1024",
+      "near_misses": [
+        {"entity": "Fenwhistle stream", "value": "1427"},
+        {"entity": "Fenwhistel protocol", "value": "1500"},
+        {"entity": "Finwhistle protocol", "value": "1460"}
+      ],
+      "question": "What is the default packet size of the Fenwhistle protocol in bytes?",
+      "statement": "The Fenwhistle protocol uses a default packet size of 1472 bytes.",
+      "alt_statement": "The Fenwhistle protocol uses a default packet size of 1024 bytes.",
+      "topic": "computing"
+    },
+    {
+      "id": "corrabel_line_stations",
+      "entity": "Corrabel Line",
+      "attribute": "number of stations",
+      "value": "26",
+      "alt_value": "31",
+      "near_misses": [
+        {"entity": "Corrabell Line", "value": "24"},
+        {"entity": "Corrabel Loop", "value": "28"},
+        {"entity": "Carrabel Line", "value": "29"}
+      ],
+      "question": "How many stations are on the Corrabel Line?",
+      "statement": "The Corrabel Line has 26 stations.",
+      "alt_statement": "The Corrabel Line has 31 stations.",
+      "topic": "transport"
+    },
+    {
+      "id": "edrin_halloway_birthplace",
+      "entity": "Edrin Halloway",
+      "attribute": "birthplace",
+      "value": "Wexmoor",
+      "alt_value": "Thornacre",
+      "near_misses": [
+        {"entity": "Edrin Holloway", "value": "Wexmere"},
+        {"entity": "Edran Halloway", "value": "Waxmoor"},
+        {"entity": "Edrin Galloway", "value": "Thornmoor"}
+      ],
+      "question": "Where was the poet Edrin Halloway born?",
+      "statement": "The poet Edrin Halloway was born in Wexmoor.",
+      "alt_statement": "The poet Edrin Halloway was born in Thornacre.",
+      "topic": "literature"
     }
   ]
 }

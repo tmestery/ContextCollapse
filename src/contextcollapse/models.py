@@ -7,13 +7,21 @@ from typing import Any
 
 
 @dataclass(frozen=True)
+class LookalikeFact:
+    """Same attribute, different (similarly named) entity."""
+
+    entity: str
+    value: str
+
+
+@dataclass(frozen=True)
 class Probe:
     id: str
     entity: str
     attribute: str
     value: str
     alt_value: str
-    near_misses: tuple[str, ...]
+    near_misses: tuple[LookalikeFact, ...]
     question: str
     statement: str
     alt_statement: str
@@ -27,11 +35,19 @@ class Probe:
             attribute=data["attribute"],
             value=data["value"],
             alt_value=data["alt_value"],
-            near_misses=tuple(data["near_misses"]),
+            near_misses=tuple(
+                LookalikeFact(entity=m["entity"], value=m["value"])
+                for m in data["near_misses"]
+            ),
             question=data["question"],
             statement=data["statement"],
             alt_statement=data["alt_statement"],
             topic=data["topic"],
+        )
+
+    def lookalike_statement(self, fact: LookalikeFact) -> str:
+        return self.statement.replace(self.value, fact.value, 1).replace(
+            self.entity, fact.entity, 1
         )
 
 
@@ -83,6 +99,7 @@ class RunSummary:
     contradiction_stats: dict[str, Any]
     n_trials: int
     results: list[dict[str, Any]] = field(default_factory=list)
+    closed_book: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

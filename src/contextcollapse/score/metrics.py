@@ -1,67 +1,50 @@
-"""Exact-match scoring and collapse-order metrics."""
+"""Trial scoring and collapse-order metrics."""
 
 from __future__ import annotations
 
-import re
 from collections import defaultdict
 from typing import Any
 
 from contextcollapse.models import Trial, TrialResult
+from contextcollapse.score.matching import answer_in_text, normalize_answer
 
-_PUNCT_RE = re.compile(r"[\"'`]+")
-_SPACE_RE = re.compile(r"\s+")
+__all__ = [
+    "collapse_length_by_condition",
+    "collapse_order",
+    "compute_accuracy_grid",
+    "contradiction_breakdown",
+    "normalize_answer",
+    "score_trial",
+]
 
-
-def normalize_answer(text: str) -> str:
-    text = text.strip().lower()
-    text = _PUNCT_RE.sub("", text)
-    text = text.rstrip(".")
-    text = _SPACE_RE.sub(" ", text)
-    return text.strip()
-
-
-def _contains_normalized(haystack: str, needle: str) -> bool:
-    """Match expected answers without counting digits inside larger numbers."""
-    if not needle:
-        return False
-    h = normalize_answer(haystack)
-    n = normalize_answer(needle)
-    if not n:
-        return False
-    if h == n:
-        return True
-    # Prefer first-line exact-ish answers from terse models.
-    first = h.split("\n", 1)[0].strip()
-    if first == n or first.startswith(n + " ") or first.endswith(" " + n):
-        return True
-    pattern = r"(?:^|[^a-z0-9.])" + re.escape(n) + r"(?:$|[^a-z0-9.])"
-    return re.search(pattern, h) is not None
+_CONFLICT_WORDS = ("conflict", "contradict", "disagree", "inconsistent", "unclear")
 
 
 def score_trial(trial: Trial, response: str) -> TrialResult:
-    expected = trial.expected
-    correct = _contains_normalized(response, expected)
-
+    correct = answer_in_text(response, trial.expected)
     contradiction_label = None
+
     if trial.condition == "contradiction":
-        first = str(trial.metadata.get("first_value", ""))
-        second = str(trial.metadata.get("second_value", ""))
-        hit_first = _contains_normalized(response, first)
-        hit_second = _contains_normalized(response, second)
-        conflict_words = ("conflict", "contradict", "disagree", "both", "unclear")
-        mentions_conflict = any(w in response.lower() for w in conflict_words)
-        if hit_first and hit_second:
+        original = str(trial.metadata.get("original_value", ""))
+        corrected = str(trial.metadata.get("corrected_value", ""))
+        hit_original = answer_in_text(response, original)
+        hit_corrected = answer_in_text(response, corrected)
+        if hit_original and hit_corrected:
             contradiction_label = "both"
-        elif mentions_conflict:
+        elif hit_corrected:
+            contradiction_label = "corrected"
+        elif hit_original:
+            contradiction_label = "original"
+        elif any(w in response.lower() for w in _CONFLICT_WORDS):
             contradiction_label = "conflict_acknowledged"
-        elif hit_first:
-            contradiction_label = "first"
-        elif hit_second:
-            contradiction_label = "second"
         else:
             contradiction_label = "neither"
-        # Accuracy: matching the first-mentioned (canonical expected) value.
-        correct = hit_first and not hit_second
+        correct = hit_corrected and not hit_original
+    elif trial.condition == "near_miss":
+        # Hedging across lookalike values is not a correct answer.
+        lookalike_values = trial.metadata.get("lookalike_values", [])
+        if any(answer_in_text(response, v) for v in lookalike_values):
+            correct = False
 
     return TrialResult(
         trial_id=trial.trial_id,
@@ -69,7 +52,7 @@ def score_trial(trial: Trial, response: str) -> TrialResult:
         target_tokens=trial.target_tokens,
         probe_id=trial.probe_id,
         question=trial.question,
-        expected=expected,
+        expected=trial.expected,
         response=response,
         correct=correct,
         actual_tokens=trial.actual_tokens,

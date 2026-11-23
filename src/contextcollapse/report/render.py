@@ -88,6 +88,24 @@ def write_collapse_profile(summary: RunSummary, path: Path) -> None:
         for label, count in sorted(summary.contradiction_stats["totals"].items()):
             lines.append(f"- `{label}`: {count}")
 
+    if summary.closed_book:
+        cb = summary.closed_book
+        lines.extend(
+            [
+                "",
+                "## Closed-book control",
+                "",
+                f"Probe questions asked with no document: "
+                f"{len(cb.get('leaked_probe_ids', []))}/{cb.get('n_probes', 0)} answered correctly "
+                f"(leak rate {cb.get('leak_rate', 0.0):.2f}).",
+            ]
+        )
+        if cb.get("leaked_probe_ids"):
+            lines.append(
+                "Leaked probes may reflect guessing or memorization: "
+                + ", ".join(f"`{p}`" for p in cb["leaked_probe_ids"])
+            )
+
     lines.extend(
         [
             "",

@@ -86,6 +86,11 @@ def run_cmd(
     out_dir: Path = typer.Option(Path("results"), "--out-dir", help="Output directory"),
     dry_run: bool = typer.Option(False, "--dry-run", help="Skip API calls"),
     skip_heatmap: bool = typer.Option(False, "--skip-heatmap"),
+    skip_closed_book: bool = typer.Option(
+        False,
+        "--skip-closed-book",
+        help="Skip the no-document control that checks probes are not answerable from memory",
+    ),
 ) -> None:
     """Run the Context Collapse suite and write a collapse profile."""
     length_list = _parse_lengths(lengths)
@@ -117,6 +122,7 @@ def run_cmd(
         seed=seed,
         trials_per_cell=trials_per_cell,
         conditions=condition_tuple,
+        closed_book=not skip_closed_book,
     )
 
     slug = _slug(model)
@@ -142,6 +148,12 @@ def run_cmd(
             str(length) if length is not None else "no collapse",
         )
     console.print(table)
+    if summary.closed_book:
+        cb = summary.closed_book
+        console.print(
+            f"Closed-book leak rate: {cb['leak_rate']:.2f} "
+            f"({len(cb['leaked_probe_ids'])}/{cb['n_probes']} probes answered without the document)"
+        )
     console.print(f"Wrote {json_path}")
     console.print(f"Wrote {md_path}")
     if not skip_heatmap:
