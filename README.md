@@ -9,24 +9,33 @@ Controlled probe facts are planted in documents under seven conditions—positio
 <p align="center">
   <img src="results/llama3.2-1b.png" alt="Context Collapse heatmap for Llama 3.2 1B" width="720" />
 </p>
+<p align="center"><em><code>llama3.2:1b</code> — near_miss collapses at 8K</em></p>
 
-<p align="center"><em>Collapse profile for <code>llama3.2:1b</code> via Ollama — 700 trials, closed-book leak rate 0.00</em></p>
+<p align="center">
+  <img src="results/llama3.2-3b.png" alt="Context Collapse heatmap for Llama 3.2 3B" width="720" />
+</p>
+<p align="center"><em><code>llama3.2:3b</code> — near_miss collapses earlier at 4K</em></p>
 
-## Sample result: Llama 3.2 1B
+## Sample results: Llama 3.2
 
-On this model, plain retrieval holds through 16K. Confusion does not.
+Plain retrieval holds through 16K on both sizes. Confusion does not. Closed-book leak rate: **0.00** on both runs.
 
-| Condition | 1K | 2K | 4K | 8K | 16K |
-|-----------|----|----|----|----|-----|
-| early | 1.00 | 1.00 | 1.00 | 0.90 | 1.00 |
-| middle | 1.00 | 0.95 | 1.00 | 0.90 | 0.95 |
-| late | 0.95 | 1.00 | 1.00 | 1.00 | 1.00 |
-| repeated | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
-| distractor_heavy | 1.00 | 1.00 | 1.00 | 0.95 | 1.00 |
-| contradiction | 0.30 | 0.75 | 0.80 | 0.45 | 0.30 |
-| near_miss | 0.35 | 0.40 | 0.40 | 0.05 | 0.10 |
+### Accuracy @ 16K
 
-**Collapse order:** `near_miss` dies first (8K). Position, repetition, and topic noise stay strong; contradiction is chronically weak (often preferring the stale original over the correction). Full profile: [`results/llama3.2-1b.md`](results/llama3.2-1b.md).
+| Condition | 1B | 3B |
+|-----------|----|----|
+| early / middle / late / repeated / distractor_heavy | 0.95–1.00 | **1.00** |
+| contradiction | 0.30 | 0.30 |
+| near_miss | 0.10 | 0.10 |
+
+### Collapse order
+
+| Model | Dies first | Notes |
+|-------|------------|-------|
+| [`llama3.2:1b`](results/llama3.2-1b.md) | `near_miss` @ **8K** | Position/repetition stay strong; contradiction chronically weak |
+| [`llama3.2:3b`](results/llama3.2-3b.md) | `near_miss` @ **4K** | Perfect position retrieval; contradiction ~coin-flip until 16K drops to 0.30 |
+
+Scaling 1B → 3B does not fix lookalike confusion or correction-following—it mainly cleans up already-strong position retrieval.
 
 ## Install
 
