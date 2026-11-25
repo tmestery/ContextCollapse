@@ -7,35 +7,36 @@ Most long-context benchmarks report a single retrieval score. Context Collapse m
 Controlled probe facts are planted in documents under seven conditions—position, repetition, contradiction, near-miss distractors, and topic-similar noise—then scored with exact-match retrieval at **1K → 2K → 4K → 8K → 16K** tokens. The output is a **collapse profile**: a condition × length heatmap and an ordered ranking of which fact types fail first.
 
 <p align="center">
-  <img src="results/llama3.2-1b.png" alt="Context Collapse heatmap for Llama 3.2 1B" width="720" />
-</p>
-<p align="center"><em><code>llama3.2:1b</code> — near_miss collapses at 8K</em></p>
-
-<p align="center">
   <img src="results/llama3.2-3b.png" alt="Context Collapse heatmap for Llama 3.2 3B" width="720" />
 </p>
-<p align="center"><em><code>llama3.2:3b</code> — near_miss collapses earlier at 4K</em></p>
+<p align="center"><em><code>llama3.2:3b</code> — retrieval holds; contradiction and near_miss fail</em></p>
 
-## Sample results: Llama 3.2
+<p align="center">
+  <img src="results/phi4-mini.png" alt="Context Collapse heatmap for Phi-4-mini" width="720" />
+</p>
+<p align="center"><em><code>phi4-mini</code> — same near_miss collapse, but contradiction stays strong</em></p>
 
-Plain retrieval holds through 16K on both sizes. Confusion does not. Closed-book leak rate: **0.00** on both runs.
+## Sample results
+
+Plain position/repetition retrieval holds through 16K across these models. The interesting failures are **near_miss** and **contradiction**. Closed-book leak rate: **0.00** on all runs below.
 
 ### Accuracy @ 16K
 
-| Condition | 1B | 3B |
-|-----------|----|----|
-| early / middle / late / repeated / distractor_heavy | 0.95–1.00 | **1.00** |
-| contradiction | 0.30 | 0.30 |
-| near_miss | 0.10 | 0.10 |
+| Condition | Llama 3.2 1B | Llama 3.2 3B | Phi-4-mini |
+|-----------|--------------|--------------|------------|
+| early / middle / late / repeated / distractor_heavy | 0.95–1.00 | **1.00** | **1.00** |
+| contradiction | 0.30 | 0.30 | **0.95** |
+| near_miss | 0.10 | 0.10 | 0.30 |
 
 ### Collapse order
 
 | Model | Dies first | Notes |
 |-------|------------|-------|
-| [`llama3.2:1b`](results/llama3.2-1b.md) | `near_miss` @ **8K** | Position/repetition stay strong; contradiction chronically weak |
-| [`llama3.2:3b`](results/llama3.2-3b.md) | `near_miss` @ **4K** | Perfect position retrieval; contradiction ~coin-flip until 16K drops to 0.30 |
+| [`llama3.2:1b`](results/llama3.2-1b.md) | `near_miss` @ **8K** | Contradiction chronically weak |
+| [`llama3.2:3b`](results/llama3.2-3b.md) | `near_miss` @ **4K** | Perfect position retrieval; contradiction ~coin-flip |
+| [`phi4-mini`](results/phi4-mini.md) | `near_miss` @ **8K** | Contradiction holds (0.90–0.95); lookalikes still break it |
 
-Scaling 1B → 3B does not fix lookalike confusion or correction-following—it mainly cleans up already-strong position retrieval.
+Scaling Llama 1B → 3B cleans up position retrieval but does not fix lookalike confusion or correction-following. Phi-4-mini shows those axes can diverge: strong on corrections, still fragile on near-misses.
 
 ## Install
 
